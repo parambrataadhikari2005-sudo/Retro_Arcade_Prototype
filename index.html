@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. LOGIN VIEW -->
+    <div id="login-page" class="arcade-card">
+        <h1>ARCADE LOGIN</h1>
+        <form id="login-form">
+            <div class="input-group">
+                <label>PLAYER NAME</label>
+                <input type="text" id="username" placeholder="Enter username..." required maxlength="12">
+            </div>
+            <button type="submit" class="arcade-btn">INSERT COIN (START)</button>
+        </form>
+    </div>
+
+    <!-- 2. DASHBOARD VIEW (Hidden by default) -->
+    <div id="dashboard-page" class="arcade-card hidden">
+        <div class="dash-header">
+            <h2>WELCOME, <span id="player-tag">PLAYER</span></h2>
+            <button id="logout-btn" class="arcade-btn secondary">LOGOUT</button>
+        </div>
+        <h3>SELECT YOUR CABINET</h3>
+        <div class="game-grid" id="game-list">
+            <!-- JavaScript will insert game cards dynamically here -->
+        </div>
+    </div>
+
+    <!-- 3. GAME PLAY VIEW (Hidden by default) -->
+    <div id="game-page" class="hidden">
+        <div class="game-top-bar">
+            <button id="back-btn" class="arcade-btn secondary">◀ BACK TO CABINETS</button>
+            <div class="score-board">SCORE: <span id="score">0</span></div>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+        </div>
+        <p class="controls">Use ◄ and ► Arrow Keys or Mouse to control your paddle</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
